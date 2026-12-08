@@ -16,3 +16,18 @@
   from = "/api/angel"
   to = "/.netlify/functions/angel"
   status = 200
+
+[[redirects]]
+  from = "/api/yf"
+  to = "/.netlify/functions/yf"
+  status = 200
+
+[[redirects]]
+  from = "/api/news"
+  to = "/.netlify/functions/news"
+  status = 200
+
+[[redirects]]
+  from = "/api/tts"
+  to = "/.netlify/functions/tts"
+  status = 200
