@@ -13,6 +13,8 @@ If data_source says DEMO, warn first that the data is random demo data. Never sa
 exports.handler = async (e) => {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return { statusCode: 500, body: JSON.stringify({ error: "no key" }) };
+  const code = process.env.ACCESS_CODE;
+  if (code && (e.headers["x-code"] || "") !== code) return { statusCode: 401, body: JSON.stringify({ error: "access code galat" }) };
   const { q, ctx, hist = [], mode, name = "Rashid" } = JSON.parse(e.body || "{}");
   const messages = [...hist.slice(-6), { role: "user", content: `Context JSON:\n${JSON.stringify(ctx)}\n\nTrader asks: ${q}` }];
   const r = await fetch("https://api.anthropic.com/v1/messages", {
